@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine? 💝</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 30px;
+            padding: 50px 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            text-align: center;
+        }
+
+        .cat {
+            font-size: 80px;
+            animation: bounce 2s infinite;
+        }
+        
+        .cat-gif {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        h1 {
+            color: #ff1493;
+            font-size: 2.5em;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+        }
+
+        .message {
+            color: #666;
+            font-size: 1.2em;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .yes-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 20, 147, 0.6);
+        }
+
+        .no-btn {
+            background: #f0f0f0;
+            color: #999;
+            transition: all 0.3s ease;
+        }
+
+        .no-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .questions {
+            display: none;
+            text-align: left;
+            margin-top: 30px;
+        }
+
+        .question {
+            margin: 20px 0;
+        }
+
+        .question label {
+            display: block;
+            color: #ff1493;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .question input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ffb6c1;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .question input:focus {
+            outline: none;
+            border-color: #ff69b4;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 20, 147, 0.6);
+        }
+
+        .letters {
+            display: none;
+            margin-top: 40px;
+        }
+
+        .letters h2 {
+            color: #ff1493;
+            margin-bottom: 30px;
+        }
+
+        .letter-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .letter {
+            background: linear-gradient(135deg, #fff0f5, #ffe4e8);
+            border: 3px solid #ff69b4;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .letter:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.4);
+        }
+
+        .letter-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .letter-title {
+            color: #ff1493;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+        }
+
+        .close:hover {
+            color: #ff1493;
+        }
+
+        .poem {
+            color: #666;
+            line-height: 1.8;
+            font-style: italic;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .poem-title {
+            color: #ff1493;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            font-style: normal;
+        }
+
+        .hearts {
+            position: fixed;
+            pointer-events: none;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 20px;
+            animation: fall 4s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes fall {
+            0% {
+                top: -10%;
+                opacity: 1;
+            }
+            100% {
+                top: 110%;
+                opacity: 0.3;
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="container">
+        <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExaGM1eHlyOHdkbWV3M29jbW9jMHBpcGd2dWQ1dzV2YW9tYjhpczljbSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/T7fVPrsF8TYMQTF9VJ/giphy.gif" alt="Cute cat" class="cat-gif">
+        <h1>Will You Be My Valentine?</h1>
+        <p style="color: #ff1493; font-size: 1.8em; font-weight: bold; margin: 15px 0; font-family: 'Brush Script MT', cursive;">You & Me, Always.</p>
+        <p class="message">
+            Would you make this day purrfect by being my Valentine?
+        </p>
+        
+        <div class="buttons" id="initial-buttons">
+            <button class="yes-btn" onclick="showQuestions()">Yes! ❤️‍🩹</button>
+            <button class="no-btn" onclick="sayNo()">No 😿</button>
+        </div>
+
+        <div class="questions" id="questions">
+            <h2 style="color: #ff1493; text-align: center; margin-bottom: 20px;">Tell Me About You! ❤️‍🩹</h2>
+            
+            <div class="question">
+                <label>What's your favorite thing we do together? 🌟</label>
+                <input type="text" id="q1" placeholder="Your answer...">
+            </div>
+
+            <div class="question">
+                <label>What's your dream date with me? 🌹</label>
+                <input type="text" id="q2" placeholder="Your answer...">
+            </div>
+
+            <div class="question">
+                <label>What makes you smile when you think of us? 😊</label>
+                <input type="text" id="q3" placeholder="Your answer...">
+            </div>
+
+            <button class="submit-btn" onclick="showLetters()">See Your Love Letters ❤️‍🩹</button>
+        </div>
+
+        <div class="letters" id="letters">
+            <h2>I Wrote You Three Love Poems ❤️‍🩹</h2>
+            <p style="color: #666; margin-bottom: 20px;">Click each letter to read your poem!</p>
+            
+            <div class="letter-container">
+                <div class="letter" onclick="openLetter(1)">
+                    <div class="letter-icon">❤️‍🩹</div>
+                    <div class="letter-title">Letter One</div>
+                </div>
+                
+                <div class="letter" onclick="openLetter(2)">
+                    <div class="letter-icon">❤️‍🩹</div>
+                    <div class="letter-title">Letter Two</div>
+                </div>
+                
+                <div class="letter" onclick="openLetter(3)">
+                    <div class="letter-icon">❤️‍🩹</div>
+                    <div class="letter-title">Letter Three</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals for poems -->
+    <div class="modal" id="modal1">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal(1)">&times;</span>
+            <div class="poem-title">A Love Like Ours ❤️‍🩹</div>
+            <div class="poem">
+                In your eyes, I see my home,<br>
+                A place where I'm never alone.<br>
+                Your laughter is my favorite song,<br>
+                With you is where I belong.<br><br>
+                
+                Your smile brightens up my day,<br>
+                In your arms, I want to stay.<br>
+                Every moment that we share,<br>
+                Shows me how much you care.<br><br>
+                
+                Through ups and downs, through thick and thin,<br>
+                You're my always, my everything.<br>
+                So here's my heart, it's yours to keep,<br>
+                My love for you runs endless deep.
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal2">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal(2)">&times;</span>
+            <div class="poem-title">You Are My Everything ❤️‍🩹</div>
+            <div class="poem">
+                Like stars that light the darkest night,<br>
+                You make everything feel right.<br>
+                Your touch, your voice, your gentle ways,<br>
+                Make beautiful all of my days.<br><br>
+                
+                I love the way you make me laugh,<br>
+                You're my better half.<br>
+                In this crazy world we're in,<br>
+                You're my calm, my origin.<br><br>
+                
+                Forever grateful that you're mine,<br>
+                My perfect Valentine.<br>
+                I promise to love you true,<br>
+                Today, tomorrow, my whole life through.
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal3">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal(3)">&times;</span>
+            <div class="poem-title">Forever Yours ❤️‍🩹</div>
+            <div class="poem">
+                When I'm with you, time stands still,<br>
+                My heart you always fill.<br>
+                Every moment feels brand new,<br>
+                I fall more in love with you.<br><br>
+                
+                You're my sunshine after rain,<br>
+                You ease every single pain.<br>
+                In your smile, I find my peace,<br>
+                A love that will never cease.<br><br>
+                
+                So take my hand, let's walk this way,<br>
+                Together, come what may.<br>
+                You're my dream that has come true,<br>
+                Forever and always, I choose you.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let noClickCount = 0;
+        
+        // Typewriter effect for the main message
+        window.addEventListener('load', () => {
+            const message = document.querySelector('.message');
+            const originalText = message.innerHTML;
+            message.innerHTML = '';
+            message.style.opacity = '1';
+            
+            let i = 0;
+            const speed = 50;
+            
+            function typeWriter() {
+                if (i < originalText.length) {
+                    message.innerHTML += originalText.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, speed);
+                }
+            }
+            
+            setTimeout(typeWriter, 500);
+        });
+
+        function showQuestions() {
+            const buttons = document.getElementById('initial-buttons');
+            const questions = document.getElementById('questions');
+            
+            // Celebration animation
+            createConfetti();
+            createHearts();
+            
+            // Fade out buttons
+            buttons.style.transition = 'opacity 0.5s, transform 0.5s';
+            buttons.style.opacity = '0';
+            buttons.style.transform = 'scale(0.8)';
+            
+            setTimeout(() => {
+                buttons.style.display = 'none';
+                questions.style.display = 'block';
+                questions.style.opacity = '0';
+                questions.style.transform = 'translateY(20px)';
+                
+                // Fade in questions
+                setTimeout(() => {
+                    questions.style.transition = 'opacity 0.8s, transform 0.8s';
+                    questions.style.opacity = '1';
+                    questions.style.transform = 'translateY(0)';
+                }, 50);
+            }, 500);
+        }
+
+        function sayNo() {
+            const noBtn = document.querySelector('.no-btn');
+            const yesBtn = document.querySelector('.yes-btn');
+            noClickCount++;
+            
+            // Funny responses for clicking "No"
+            const responses = [
+                "Are you sure? The cat will be so sad! 😿",
+                "Really? But we're purrfect together! 🐱❤️‍🩹",
+                "The cat is crying now... 😢",
+                "Maybe you clicked the wrong button? 😸",
+                "I'll take that as a 'thinking about it'! 💭"
+            ];
+            
+            alert(responses[Math.min(noClickCount - 1, responses.length - 1)]);
+            
+            // Make Yes button bigger and No button smaller with smooth transition
+            const yesScale = 1 + (noClickCount * 0.2);
+            const noScale = Math.max(0.4, 1 - (noClickCount * 0.2));
+            
+            yesBtn.style.transition = 'transform 0.3s ease';
+            yesBtn.style.transform = `scale(${yesScale})`;
+            
+            noBtn.style.transition = 'transform 0.3s ease, left 0.3s ease, top 0.3s ease';
+            noBtn.style.transform = `scale(${noScale})`;
+            
+            // Move No button randomly
+            if (noClickCount > 1) {
+                const randomX = (Math.random() - 0.5) * 40;
+                const randomY = (Math.random() - 0.5) * 40;
+                noBtn.style.position = 'relative';
+                noBtn.style.left = randomX + 'px';
+                noBtn.style.top = randomY + 'px';
+            }
+        }
+
+        function showLetters() {
+            const q1 = document.getElementById('q1').value;
+            const q2 = document.getElementById('q2').value;
+            const q3 = document.getElementById('q3').value;
+
+            if (!q1 || !q2 || !q3) {
+                // Shake effect for empty inputs
+                const inputs = document.querySelectorAll('.question input');
+                inputs.forEach(input => {
+                    if (!input.value) {
+                        input.style.animation = 'shake 0.5s';
+                        setTimeout(() => {
+                            input.style.animation = '';
+                        }, 500);
+                    }
+                });
+                alert("Please answer all questions! ❤️‍🩹");
+                return;
+            }
+
+            const questions = document.getElementById('questions');
+            const letters = document.getElementById('letters');
+            
+            // Fade out questions
+            questions.style.transition = 'opacity 0.5s, transform 0.5s';
+            questions.style.opacity = '0';
+            questions.style.transform = 'translateY(-20px)';
+            
+            setTimeout(() => {
+                questions.style.display = 'none';
+                letters.style.display = 'block';
+                
+                // Force reflow
+                letters.offsetHeight;
+                
+                letters.style.opacity = '0';
+                letters.style.transition = 'opacity 0.8s';
+                
+                // Animate letters appearing
+                requestAnimationFrame(() => {
+                    letters.style.opacity = '1';
+                    animateLetters();
+                });
+            }, 500);
+        }
+
+        function animateLetters() {
+            const letterElements = document.querySelectorAll('.letter');
+            
+            letterElements.forEach((letter, index) => {
+                // Set initial state
+                letter.style.opacity = '0';
+                letter.style.transform = 'translateY(30px) rotate(-10deg)';
+                
+                // Animate each letter with delay
+                setTimeout(() => {
+                    letter.style.transition = 'all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+                    letter.style.opacity = '1';
+                    letter.style.transform = 'translateY(0) rotate(0deg)';
+                }, (index + 1) * 300);
+            });
+        }
+
+        function openLetter(num) {
+            const modal = document.getElementById('modal' + num);
+            modal.style.display = 'flex';
+            
+            const modalContent = modal.querySelector('.modal-content');
+            modalContent.style.transform = 'scale(0.7) rotateX(-20deg)';
+            modalContent.style.opacity = '0';
+            
+            // Create sparkles around the modal
+            createSparkles(modal);
+            
+            setTimeout(() => {
+                modalContent.style.transition = 'all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+                modalContent.style.transform = 'scale(1) rotateX(0deg)';
+                modalContent.style.opacity = '1';
+            }, 10);
+        }
+
+        function closeModal(num) {
+            const modal = document.getElementById('modal' + num);
+            const modalContent = modal.querySelector('.modal-content');
+            
+            modalContent.style.transition = 'all 0.3s';
+            modalContent.style.transform = 'scale(0.7)';
+            modalContent.style.opacity = '0';
+            
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                const modals = document.querySelectorAll('.modal');
+                modals.forEach((modal, index) => {
+                    if (event.target === modal) {
+                        closeModal(index + 1);
+                    }
+                });
+            }
+        }
+
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            const interval = setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                const heartSymbols = ['❤️‍🩹', '❤️‍🩹', '❤️‍🩹', '❤️‍🩹', '❤️‍🩹'];
+                heart.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
+                heartsContainer.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 6000);
+            }, 300);
+            
+            // Stop after 10 seconds
+            setTimeout(() => clearInterval(interval), 10000);
+        }
+
+        function createConfetti() {
+            const colors = ['#ff1493', '#ff69b4', '#ffb6c1', '#ffc0cb', '#ff91af'];
+            const confettiCount = 50;
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-10px';
+                confetti.style.opacity = '1';
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                confetti.style.transition = 'all 3s ease-out';
+                confetti.style.zIndex = '1000';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => {
+                    confetti.style.top = '100vh';
+                    confetti.style.transform = `rotate(${Math.random() * 720}deg)`;
+                    confetti.style.opacity = '0';
+                }, 50);
+                
+                setTimeout(() => {
+                    confetti.remove();
+                }, 3000);
+            }
+        }
+
+        function createSparkles(container) {
+            for (let i = 0; i < 20; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.innerHTML = '✨';
+                sparkle.style.position = 'absolute';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.fontSize = '20px';
+                sparkle.style.opacity = '1';
+                sparkle.style.transition = 'all 1s';
+                sparkle.style.pointerEvents = 'none';
+                container.appendChild(sparkle);
+                
+                setTimeout(() => {
+                    sparkle.style.opacity = '0';
+                    sparkle.style.transform = 'translateY(-50px) scale(1.5)';
+                }, 50);
+                
+                setTimeout(() => {
+                    sparkle.remove();
+                }, 1000);
+            }
+        }
+
+        // Add interactive hover effects to letters
+        document.addEventListener('DOMContentLoaded', () => {
+            const letters = document.querySelectorAll('.letter');
+            letters.forEach(letter => {
+                letter.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.1) rotate(5deg)';
+                });
+                
+                letter.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1) rotate(0deg)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
